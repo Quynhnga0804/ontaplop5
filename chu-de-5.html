@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn tập toán lớp 5 học kì I – Chủ đề 5: Hình tam giác, hình thang</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#2b2a4c;--mute:#6b6a8a;--line:#eadfc8;--ok:#1fa971;--okbg:#e3f8ee;--no:#e5484d;--nobg:#fdeaea;--c:#ff7a45;--cbg:#fff0e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b2e;--card:#2a2942;--ink:#f3f1ff;--mute:#a9a7c9;--line:#3d3b5c;--okbg:#17382d;--nobg:#3d2226;--cbg:#33304f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1b2e;--card:#2a2942;--ink:#f3f1ff;--mute:#a9a7c9;--line:#3d3b5c;--okbg:#17382d;--nobg:#3d2226;--cbg:#33304f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito','Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#ff7a45,#ffb43c);color:#fff;border-radius:22px;padding:20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{margin:0;font-size:1.5rem;font-weight:800}header p{margin:2px 0 0;font-size:.95rem}
+.score{background:rgba(255,255,255,.25);border-radius:16px;padding:8px 16px;text-align:center;font-weight:800}.score b{font-size:1.6rem;display:block}
+.tabs,.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px}
+a.tab{display:inline-block}.tab,.chip{flex:0 0 auto;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}
+.chip{font-size:.85rem;padding:4px 12px;background:var(--cbg)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--c);border-radius:99px;transition:width .3s}
+.meta{color:var(--mute);font-size:.9rem}
+h2{margin:22px 0 10px;font-size:1.2rem;display:flex;align-items:center;gap:8px}
+h2 span{background:var(--c);color:#fff;border-radius:10px;padding:2px 10px;font-size:1rem}
+.box{background:var(--cbg);border:2px dashed var(--c);border-radius:16px;padding:12px 18px;margin-bottom:12px}
+.box .tt{font-weight:800;color:var(--c);margin:10px 0 2px;font-size:1.05rem}.box .tt:first-child{margin-top:0}
+.box ul{margin:0;padding-left:22px}.box li{margin:5px 0}.box li::marker{color:var(--c)}
+.q{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:18px;padding:14px 16px 16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.qh{background:var(--cbg);border-radius:14px;padding:10px 14px 12px;margin-bottom:12px}
+.qn{display:inline-block;background:var(--c);color:#fff;font-weight:800;font-size:.9rem;border-radius:999px;padding:2px 14px;margin-bottom:6px;letter-spacing:.3px}
+.qt{font-size:1.18rem;font-weight:800;line-height:1.55}.q.ok{border-color:var(--ok)}.q.no{border-color:var(--no)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.opt{display:flex;gap:8px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--cbg);color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt b{background:var(--c);color:#fff;border-radius:8px;min-width:26px;height:26px;display:grid;place-items:center;font-size:.85rem}
+.opt.right{background:var(--okbg);border-color:var(--ok)}.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:140px;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;background:var(--cbg);color:var(--ink)}
+input:focus{outline:none;border-color:var(--c)}
+.btn{border:0;background:var(--c);color:#fff;border-radius:12px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.fb{margin-top:10px;border-radius:12px;padding:9px 12px;font-size:.95rem}.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb.hl{border:3px solid var(--no);border-left-width:10px;font-size:1.05rem;padding:12px 14px;animation:pop .45s ease}
+.fb.hl mark{background:#ffe066;color:#2b2a4c;padding:2px 8px;border-radius:8px;font-weight:800;display:inline-block;margin-top:4px}
+@keyframes pop{0%{transform:scale(.96);opacity:.4}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+.end{text-align:center;margin:20px 0 40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>📚 Ôn tập toán lớp 5 học kì I</h1><p>Thông tin: Quỳnh Nga - <a href="tel:0975786056" style="color:#fff;font-weight:800;text-decoration:none">0975786056</a></p></div>
+<button class="chip" id="snd" style="background:rgba(255,255,255,.25);color:#fff;border-color:transparent">🔊 Âm thanh: Bật</button><div class="score">Điểm chủ đề<b id="total">0</b><span id="tmax"></span></div></header>
+<div class="tabs" id="tabs"></div>
+<div class="chips" id="chips"></div>
+<div class="bar"><i id="pb"></i></div><div class="meta" id="meta"></div>
+<div id="view"></div>
+<div class="end"><button class="btn ghost" id="reset">🔄 Đề mới (đổi số liệu) cho chủ đề này</button></div>
+</div>
+<script>
+var r=function(a,b){return a+Math.floor(Math.random()*(b-a+1))},pk=function(a){return a[r(0,a.length-1)]},gc=function(a,b){return b?gc(b,a%b):a};
+var N=function(x){x=Math.round(x*1e4)/1e4;var s=String(x).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return s.join(',')};
+var F=function(n,d){var g=gc(n,d);n/=g;d/=g;return d==1?N(n):n+'/'+d};
+var SEC=[['📖','Ôn lý thuyết'],['🌱','Cơ bản'],['🚀','Nâng cao'],['🧩','Vận dụng thực tế'],['📏','Tìm đáy – chiều cao']];
+var T=[
+{n:"Hình tam giác, hình thang",ic:"🔺",c:"#2563eb",
+th:"<div class='tt'>📌 Tam giác</div><ul><li>Chu vi: P = a + b + c (a, b, c là độ dài ba cạnh).</li><li>Diện tích: S = a × h : 2 (h là chiều cao ứng với cạnh đáy a).</li><li>Mỗi tam giác ABC có 3 cặp đáy – chiều cao: S = AH × BC : 2 = BI × AC : 2 = CK × AB : 2.</li><li>Chiều cao: <b>h = S × 2 : a</b>.</li><li>Cạnh đáy: <b>a = S × 2 : h</b>.</li><li>Chiều cao là đoạn vuông góc kẻ từ đỉnh đối diện tới đường thẳng chứa đáy.</li></ul><div class='tt'>📌 Hình thang</div><ul><li>Có một cặp cạnh đối song song (hai đáy).</li><li>Diện tích: S = (đáy lớn + đáy bé) × chiều cao : 2.</li><li>Tổng hai đáy: <b>(a + b) = S × 2 : h</b>.</li><li>Chiều cao: <b>h = S × 2 : (a + b)</b>.</li><li>Hình thang vuông có hai góc vuông ở cùng một cạnh bên.</li></ul>",
+m:[["Diện tích hình tam giác được tính bằng:","đáy × chiều cao : 2",["đáy × chiều cao","(đáy + chiều cao) : 2","đáy + chiều cao"],"S = a × h : 2."],
+["Hình thang có đặc điểm nào?","Có một cặp cạnh đối song song",["Có 4 góc vuông","Có 4 cạnh bằng nhau","Không có cạnh nào song song"],"Hai cạnh song song gọi là hai đáy."],
+["Hình thang vuông có:","Hai góc vuông ở cùng một cạnh bên",["Bốn góc vuông","Ba góc vuông","Không có góc vuông"],"Một cạnh bên vuông góc với hai đáy nên có hai góc vuông."],
+["Trong hình thang, hai cạnh song song gọi là:","Hai đáy",["Hai cạnh bên","Hai đường chéo","Hai chiều cao"],"Hai cạnh song song là hai đáy."],
+["Chiều cao của hình thang là:","Đoạn vuông góc kẻ từ đáy này xuống đường thẳng chứa đáy kia",["Một cạnh bên bất kì","Tổng hai đáy","Đường chéo của hình thang"],"Chiều cao là khoảng cách vuông góc giữa hai đáy."]],
+g:[function(){var a=r(4,20),h=r(3,15),s=a*h/2;return{q:'Tam giác có đáy '+a+' cm, chiều cao '+h+' cm. Tính diện tích tam giác (cm²).',a:N(s),w:[N(a*h),N(a+h),N(a*h*2),N(a*h/4)],s:'S = '+a+' × '+h+' : 2 = '+N(s)+' cm².'}},
+function(){var a=r(3,10),b=a+r(2,8),h=r(2,12),s=(a+b)*h/2;return{q:'Hình thang có đáy bé '+a+' cm, đáy lớn '+b+' cm, chiều cao '+h+' cm. Tính diện tích hình thang (cm²).',a:N(s),w:[N((a+b)*h),N(a*b*h/2),N(a+b+h),N((a+b)*h/4)],s:'S = ('+a+' + '+b+') × '+h+' : 2 = '+N(s)+' cm².'}},
+function(){var a=r(2,10)*2,h=r(3,15),s=a*h/2;return{q:'Tam giác có diện tích '+N(s)+' cm², đáy '+a+' cm. Tính chiều cao tam giác (cm).',a:N(h),w:[N(s/a),N(s*a/2),N(a*h),N(s*2)],s:'h = S × 2 : đáy = '+N(s)+' × 2 : '+a+' = '+h+' cm.'}},
+function(){var a=r(3,10),b=a+r(2,8),h=r(2,10)*2,s=(a+b)*h/2;return{q:'Hình thang có diện tích '+N(s)+' cm², chiều cao '+h+' cm, đáy lớn '+b+' cm. Tính độ dài đáy bé (cm).',a:N(a),w:[N(2*s/h),N(s/h-b),N(2*s/h+b),N(s/h)],s:'Tổng hai đáy: '+N(s)+' × 2 : '+h+' = '+N(2*s/h)+' cm. Đáy bé: '+N(2*s/h)+' − '+b+' = '+a+' cm.'}},
+function(){var a=r(3,10),b=a+r(2,8),h=r(2,10)*2,k=pk([2,3,4,5]),s=(a+b)*h/2;return{q:'Thửa ruộng hình thang có đáy bé '+a+' m, đáy lớn '+b+' m, chiều cao '+h+' m. Cứ 1 m² trồng được '+k+' cây rau. Hỏi cả thửa ruộng trồng được bao nhiêu cây rau?',a:N(s*k),s:'Diện tích: ('+a+' + '+b+') × '+h+' : 2 = '+N(s)+' m². Số cây: '+N(s)+' × '+k+' = '+N(s*k)+' cây.'}},
+function(){var a=r(3,12)*2,h=r(3,12);return{q:'Tấm biển hình tam giác đáy '+a+' dm, chiều cao '+h+' dm. Người ta sơn một mặt biển, mỗi đề-xi-mét vuông hết 500 đồng. Hỏi hết bao nhiêu đồng tiền sơn?',a:N(a*h/2*500),s:'Diện tích: '+a+' × '+h+' : 2 = '+N(a*h/2)+' dm². Tiền sơn: '+N(a*h/2)+' × 500 = '+N(a*h/2*500)+' đồng.'}}],
+x:[
+[function(){var a=r(3,15),h=r(3,12),s=a*h/2;return{q:'Tam giác có diện tích '+N(s)+' cm², chiều cao '+h+' cm. Tính độ dài cạnh đáy ứng với chiều cao đó (cm).',a:N(a),w:[N(s/h),N(s*h/2),N(s*2),N(s*h)],s:'a = S × 2 : h = '+N(s)+' × 2 : '+h+' = '+N(a)+' cm.'}},'m'],
+[function(){var a=r(5,30),h=r(4,20),s=a*h/2;return{q:'Mảnh đất hình tam giác có diện tích '+N(s)+' m², chiều cao '+h+' m. Tính độ dài cạnh đáy của mảnh đất (m).',a:N(a),s:'Cạnh đáy = '+N(s)+' × 2 : '+h+' = '+N(a)+' m.'}},'t'],
+[function(){var a=r(4,20),h=r(3,15),s=a*h/2;return{q:'Tam giác có cạnh đáy '+a+' dm, diện tích '+N(s)+' dm². Chiều cao ứng với cạnh đáy đó là bao nhiêu đề-xi-mét?',a:N(h),w:[N(s/a),N(s*a/2),N(s*2),N(a+s)],s:'h = S × 2 : a = '+N(s)+' × 2 : '+a+' = '+h+' dm.'}},'m'],
+[function(){var a=r(6,24),h=r(4,16),s=a*h/2;return{q:'Một mảnh vườn hình tam giác có diện tích '+N(s)+' m², cạnh đáy '+a+' m. Tính chiều cao của mảnh vườn (m).',a:N(h),s:'Chiều cao = '+N(s)+' × 2 : '+a+' = '+h+' m.'}},'t'],
+[function(){var a=r(5,12),b=r(5,12),c=r(Math.abs(a-b)+1,a+b-1);return{q:'Tam giác ABC có chu vi '+(a+b+c)+' cm, AB = '+a+' cm, AC = '+b+' cm. Tính độ dài cạnh BC (cm).',a:String(c),s:'BC = chu vi − AB − AC = '+(a+b+c)+' − '+a+' − '+b+' = '+c+' cm.'}},'t'],
+[function(){var a=r(3,10),b=a+r(2,8),h=r(2,10)*2,s=(a+b)*h/2;return{q:'Hình thang có diện tích '+N(s)+' cm², chiều cao '+h+' cm. Tổng độ dài hai đáy là bao nhiêu cm?',a:N(a+b),w:[N(s/h),N(s*h/2),N(s*2),N(s+h)],s:'Tổng hai đáy = S × 2 : h = '+N(s)+' × 2 : '+h+' = '+N(a+b)+' cm.'}},'m'],
+[function(){var a=r(8,25),b=a+r(3,15),h=r(2,10)*2,s=(a+b)*h/2;return{q:'Thửa ruộng hình thang có diện tích '+N(s)+' m², chiều cao '+h+' m. Tổng độ dài hai đáy của thửa ruộng là bao nhiêu mét?',a:N(a+b),s:'Tổng hai đáy = '+N(s)+' × 2 : '+h+' = '+N(a+b)+' m.'}},'t'],
+[function(){var a=r(3,10),b=a+r(2,8),h=r(2,12),s=(a+b)*h/2;return{q:'Hình thang có đáy bé '+a+' cm, đáy lớn '+b+' cm, diện tích '+N(s)+' cm². Tính chiều cao hình thang (cm).',a:N(h),w:[N(s/(a+b)),N(s*2/b),N(s*(a+b)/2),N(s*2)],s:'h = S × 2 : (đáy bé + đáy lớn) = '+N(s)+' × 2 : '+(a+b)+' = '+h+' cm.'}},'m'],
+[function(){var a=r(4,12),b=a+r(2,8),h=r(3,12),s=(a+b)*h/2;return{q:'Tấm kính hình thang có đáy bé '+a+' dm, đáy lớn '+b+' dm, diện tích '+N(s)+' dm². Tính chiều cao tấm kính (dm).',a:N(h),s:'Chiều cao = '+N(s)+' × 2 : ('+a+' + '+b+') = '+h+' dm.'}},'t'],
+[function(){var a=r(3,10),b=a+r(2,8),h=r(2,10)*2,s=(a+b)*h/2;return{q:'Hình thang có diện tích '+N(s)+' cm², chiều cao '+h+' cm, đáy lớn hơn đáy bé '+(b-a)+' cm. Tính độ dài đáy lớn (cm).',a:N(b),s:'Tổng hai đáy: '+N(s)+' × 2 : '+h+' = '+(a+b)+' cm. Đáy lớn: ('+(a+b)+' + '+(b-a)+') : 2 = '+b+' cm.'}},'t']
+]}
+];
+var PG=4;
+var ALL=[["🧮", "Ôn tập và bổ sung", "#ff7a45"], ["🔢", "Số thập phân", "#8b5cf6"], ["📐", "Đơn vị đo diện tích", "#0ea5a4"], ["➕", "Các phép tính với số thập phân", "#e11d74"], ["🔺", "Hình tam giác, hình thang", "#2563eb"]];
+function mcb(q,a,w,s,sec){var o=[a];(w||[]).forEach(function(x){if(o.indexOf(x)<0&&o.length<4)o.push(x)});o.sort(function(){return Math.random()-.5});return{t:'mc',q:q,o:o,c:o.indexOf(a),s:s,sec:sec}}
+function mq(g,sec){var x=g();return mcb(x.q,x.a,x.w,x.s,sec)}
+function tq(g,sec){var x=g();return{t:'tl',q:x.q,a:x.a,s:x.s,sec:sec}}
+function build(i){var t=T[i],g=t.g,L=[];
+ t.m.forEach(function(x){L.push(mcb(x[0],x[1],x[2],x[3],0))});
+ [0,1,0,1,0,1,0].forEach(function(k){L.push(mq(g[k],1))});[1,0,1,0].forEach(function(k){L.push(tq(g[k],1))});
+ [2,3,2,3].forEach(function(k){L.push(mq(g[k],2))});[3,2,3,2].forEach(function(k){L.push(tq(g[k],2))});
+ [4,5,4,5,4,5].forEach(function(k){L.push(tq(g[k],3))});(t.x||[]).forEach(function(e){L.push((e[1]=='m'?mq:tq)(e[0],4))});return L}
+var Q=[],S=T.map(function(){return[]}),cur=0,LT="ABCD";
+function $(i){return document.getElementById(i)}
+function val(s){s=String(s).replace(/\s/g,'').replace(/,/g,'.').replace(/[^\d.\/-]/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');if(s.indexOf('/')>-1){var p=s.split('/');return p[0]/p[1]}return parseFloat(s)}
+function cnt(i){return 30+(T[i].x?T[i].x.length:0)}
+function stat(i){var d=0,ok=0;S[i].forEach(function(v){if(v){d++;if(v.ok)ok++}});return{d:d,r:ok}}
+function upd(){var R=0;S.forEach(function(_,i){R+=stat(i).r});$("total").textContent=R;$("tmax").textContent="/ "+T.reduce(function(s,_,i){return s+cnt(i)},0)+" câu";
+ var x=stat(cur),n=cnt(cur);$("pb").style.width=(x.d/n*100)+"%";
+ $("meta").textContent="Đã làm "+x.d+"/"+n+" câu · Đúng "+x.r+(x.d==n?(x.r==n?" 🏆 Xuất sắc!":x.r>=n*0.7?" 🌟 Giỏi lắm!":" 💪 Cố gắng thêm nhé!"):"")}
+function render(){var t=T[cur],Qs=Q[cur]||(Q[cur]=build(cur)),h='<h2>'+t.ic+' '+t.n+'</h2>',last=-1;
+ document.documentElement.style.setProperty("--c",t.c);$("pb").style.background=t.c;
+ $("tabs").innerHTML=ALL.map(function(x,i){return'<a class="tab" href="chu-de-'+(i+1)+'.html" style="text-decoration:none;'+(i==PG?'background:'+x[2]+';border-color:'+x[2]+';color:#fff':'')+'">'+x[0]+' Chủ đề '+(i+1)+'</a>'}).join("")+'<a class="tab" href="index.html" style="text-decoration:none">🏠 Trang chủ</a>';
+ $("chips").innerHTML=SEC.map(function(s,k){return k>3&&!t.x?'':'<button class="chip" onclick="document.getElementById(\'s'+k+'\').scrollIntoView({behavior:\'smooth\'})">'+s[0]+' '+s[1]+'</button>'}).join("");
+ Qs.forEach(function(x,i){if(x.sec!=last){last=x.sec;h+='<h2 id="s'+x.sec+'"><span>'+SEC[x.sec][0]+'</span>'+SEC[x.sec][1]+'</h2>';if(x.sec==0)h+='<div class="box">'+t.th+'</div>'}
+  var a=S[cur][i],cl=a?(a.ok?' ok':' no'):'';
+  if(x.t=='mc'){h+='<div class="q'+cl+'"><div class="qh"><span class="qn">Câu '+(i+1)+'</span><div class="qt">'+x.q+'</div></div><div class="opts">'+x.o.map(function(o,j){var c='';if(a){if(j==x.c)c=' right';else if(j==a.pick)c=' wrong'}return'<button class="opt'+c+'"'+(a?' disabled':'')+' onclick="pick('+i+','+j+')"><b>'+LT[j]+'</b>'+o+'</button>'}).join("")+'</div>'+(a?(a.ok?'<div class="fb ok">✅ Chính xác! '+x.s+'</div>':'<div class="fb no hl"><b>❌ Chưa đúng. Đáp án đúng là '+LT[x.c]+'.</b><br>💡 <b>Giải thích:</b> <mark>'+x.s+'</mark></div>'):'')+'</div>'}
+  else{h+='<div class="q'+cl+'"><div class="qh"><span class="qn">Câu '+(i+1)+'</span><div class="qt">'+x.q+'</div></div><div class="row"><input id="in'+i+'" placeholder="Nhập đáp án của em…" value="'+(a?a.v:'')+'"'+(a&&a.ok?' disabled':'')+' onkeydown="if(event.key===\'Enter\')chk('+i+')"><button class="btn" onclick="chk('+i+')">Kiểm tra</button></div>'+(a?'<div class="fb '+(a.ok?'ok':'no')+'">'+(a.ok?'✅ Đúng rồi! '+x.s:a.tries>=2?'❌ Chưa đúng. 💡 Lời giải: '+x.s:'❌ Chưa đúng, em thử lại nhé.'):'')+'</div></div>'}});
+ $("view").innerHTML=h;upd()}
+function go(i){cur=i;render();window.scrollTo(0,0)}
+var AC,SND=true;
+function ding(){if(!SND)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t0=AC.currentTime;[[660,0],[880,.13],[1320,.26]].forEach(function(n){var o=AC.createOscillator(),g=AC.createGain(),s=t0+n[1];o.type='sine';o.frequency.value=n[0];g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.25,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+.4);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+.45)})}catch(e){}}
+function pick(i,j){if(S[cur][i])return;var ok=j==Q[cur][i].c;S[cur][i]={pick:j,ok:ok};if(ok)ding();render();if(!ok){var h=document.querySelector('.fb.hl');if(h)h.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+function chk(i){var v=$("in"+i).value;if(!v.trim())return;var x=Q[cur][i],p=S[cur][i],n=val(v),ok=!isNaN(n)&&Math.abs(n-val(x.a))<1e-6;S[cur][i]={v:v.replace(/"/g,"&quot;"),ok:ok,tries:(p?p.tries:0)+1};render()}
+$("reset").onclick=function(){Q[cur]=null;S[cur]=[];render();window.scrollTo(0,0)};
+$("snd").onclick=function(){SND=!SND;this.textContent=SND?'🔊 Âm thanh: Bật':'🔇 Âm thanh: Tắt';if(SND)ding()};
+render();
+</script>
+</body>
+</html>
