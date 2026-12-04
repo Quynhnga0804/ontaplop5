@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ôn tập toán lớp 5 học kì I – Chủ đề 5: Hình tam giác, hình thang</title>
+<title>Ôn tập toán lớp 5 học kì I – Chủ đề 5: Hình học: tam giác, hình thang, hình tròn</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff8ec;--card:#fff;--ink:#2b2a4c;--mute:#6b6a8a;--line:#eadfc8;--ok:#1fa971;--okbg:#e3f8ee;--no:#e5484d;--nobg:#fdeaea;--c:#ff7a45;--cbg:#fff0e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -64,19 +64,41 @@ var N=function(x){x=Math.round(x*1e4)/1e4;var s=String(x).split('.');s[0]=s[0].r
 var F=function(n,d){var g=gc(n,d);n/=g;d/=g;return d==1?N(n):n+'/'+d};
 var SEC=[['📖','Ôn lý thuyết'],['🌱','Cơ bản'],['🚀','Nâng cao'],['🧩','Vận dụng thực tế'],['📏','Tìm đáy – chiều cao']];
 var T=[
-{n:"Hình tam giác, hình thang",ic:"🔺",c:"#2563eb",
-th:"<div class='tt'>📌 Tam giác</div><ul><li>Chu vi: P = a + b + c (a, b, c là độ dài ba cạnh).</li><li>Diện tích: S = a × h : 2 (h là chiều cao ứng với cạnh đáy a).</li><li>Mỗi tam giác ABC có 3 cặp đáy – chiều cao: S = AH × BC : 2 = BI × AC : 2 = CK × AB : 2.</li><li>Chiều cao: <b>h = S × 2 : a</b>.</li><li>Cạnh đáy: <b>a = S × 2 : h</b>.</li><li>Chiều cao là đoạn vuông góc kẻ từ đỉnh đối diện tới đường thẳng chứa đáy.</li></ul><div class='tt'>📌 Hình thang</div><ul><li>Có một cặp cạnh đối song song (hai đáy).</li><li>Diện tích: S = (đáy lớn + đáy bé) × chiều cao : 2.</li><li>Tổng hai đáy: <b>(a + b) = S × 2 : h</b>.</li><li>Chiều cao: <b>h = S × 2 : (a + b)</b>.</li><li>Hình thang vuông có hai góc vuông ở cùng một cạnh bên.</li></ul>",
-m:[["Diện tích hình tam giác được tính bằng:","đáy × chiều cao : 2",["đáy × chiều cao","(đáy + chiều cao) : 2","đáy + chiều cao"],"S = a × h : 2."],
-["Hình thang có đặc điểm nào?","Có một cặp cạnh đối song song",["Có 4 góc vuông","Có 4 cạnh bằng nhau","Không có cạnh nào song song"],"Hai cạnh song song gọi là hai đáy."],
-["Hình thang vuông có:","Hai góc vuông ở cùng một cạnh bên",["Bốn góc vuông","Ba góc vuông","Không có góc vuông"],"Một cạnh bên vuông góc với hai đáy nên có hai góc vuông."],
-["Trong hình thang, hai cạnh song song gọi là:","Hai đáy",["Hai cạnh bên","Hai đường chéo","Hai chiều cao"],"Hai cạnh song song là hai đáy."],
-["Chiều cao của hình thang là:","Đoạn vuông góc kẻ từ đáy này xuống đường thẳng chứa đáy kia",["Một cạnh bên bất kì","Tổng hai đáy","Đường chéo của hình thang"],"Chiều cao là khoảng cách vuông góc giữa hai đáy."]],
+{n:"Hình học: tam giác, hình thang, hình tròn",ic:"🔺",c:"#2563eb",sn:{1:"Vận dụng cơ bản"},
+th:"<div class='tt'>📌 Tam giác</div><ul><li>Chu vi: P = a + b + c (a, b, c là độ dài ba cạnh).</li><li>Diện tích: S = a × h : 2 (h là chiều cao ứng với cạnh đáy a).</li><li>Mỗi tam giác ABC có 3 cặp đáy – chiều cao: S = AH × BC : 2 = BI × AC : 2 = CK × AB : 2.</li><li>Chiều cao: <b>h = S × 2 : a</b>.</li><li>Cạnh đáy: <b>a = S × 2 : h</b>.</li><li>Chiều cao là đoạn vuông góc kẻ từ đỉnh đối diện tới đường thẳng chứa đáy.</li></ul><div class='tt'>📌 Hình thang</div><ul><li>Có một cặp cạnh đối song song (hai đáy).</li><li>Diện tích: S = (đáy lớn + đáy bé) × chiều cao : 2.</li><li>Tổng hai đáy: <b>(a + b) = S × 2 : h</b>.</li><li>Chiều cao: <b>h = S × 2 : (a + b)</b>.</li><li>Hình thang vuông có hai góc vuông ở cùng một cạnh bên.</li></ul><div class='tt'>📌 Hình tròn – đường tròn</div><ul><li>Tâm O; <b>bán kính r</b> nối tâm với một điểm trên đường tròn; <b>đường kính d</b> đi qua tâm.</li><li>Các bán kính của một đường tròn đều bằng nhau; <b>d = r × 2</b>.</li><li>Chu vi: <b>C = d × 3,14</b> hay <b>C = r × 2 × 3,14</b>.</li><li>Diện tích: <b>S = r × r × 3,14</b>.</li></ul>",
+m:[["Hình tam giác có bao nhiêu cạnh và bao nhiêu đỉnh?","3 cạnh, 3 đỉnh",["4 cạnh, 4 đỉnh","3 cạnh, 4 đỉnh","2 cạnh, 3 đỉnh"],"Hình tam giác có 3 cạnh, 3 đỉnh và 3 góc."],
+["Chu vi hình tam giác bằng:","tổng độ dài ba cạnh",["đáy × chiều cao : 2","tích độ dài ba cạnh","độ dài cạnh dài nhất × 3"],"P = a + b + c."],
+["Diện tích hình tam giác (đáy a, chiều cao h) là:","S = a × h : 2",["S = a × h","S = (a + h) : 2","S = a × h × 2"],"Diện tích tam giác bằng đáy nhân chiều cao rồi chia 2."],
+["Chiều cao của hình tam giác là đoạn thẳng nào?","Đoạn vuông góc kẻ từ đỉnh đối diện tới đường thẳng chứa đáy",["Cạnh bên dài nhất","Đoạn nối hai đỉnh bất kì","Đoạn nối trung điểm hai cạnh"],"Chiều cao ứng với một đáy là đoạn vuông góc kẻ từ đỉnh đối diện với đáy đó."],
+["Biết diện tích S và đáy a của hình tam giác. Chiều cao h được tính bằng:","h = S × 2 : a",["h = S : a : 2","h = S × a : 2","h = S × 2 × a"],"Từ S = a × h : 2 suy ra h = S × 2 : a."],
+["Biết diện tích S và chiều cao h của hình tam giác. Độ dài đáy a được tính bằng:","a = S × 2 : h",["a = S : h : 2","a = S × h : 2","a = S × 2 × h"],"Từ S = a × h : 2 suy ra a = S × 2 : h."],
+["Mỗi hình tam giác có bao nhiêu cặp đáy – chiều cao tương ứng?","3 cặp",["1 cặp","2 cặp","6 cặp"],"Mỗi cạnh đều có thể chọn làm đáy và ứng với một chiều cao, nên có 3 cặp."],
+["Hình thang là hình tứ giác có:","một cặp cạnh đối song song",["hai cặp cạnh đối song song","bốn góc vuông","bốn cạnh bằng nhau"],"Hình thang có một cặp cạnh đối song song, hai cạnh đó gọi là hai đáy."],
+["Công thức tính diện tích hình thang (đáy lớn a, đáy bé b, chiều cao h) là:","S = (a + b) × h : 2",["S = (a + b) × h","S = a × b × h : 2","S = (a − b) × h : 2"],"Diện tích hình thang bằng tổng hai đáy nhân chiều cao rồi chia 2."],
+["Chiều cao của hình thang là:","đoạn vuông góc kẻ từ một điểm trên đáy này tới đường thẳng chứa đáy kia",["một cạnh bên bất kì","tổng độ dài hai đáy","đường chéo của hình thang"],"Chiều cao là khoảng cách vuông góc giữa hai đáy."],
+["Hình thang vuông có:","hai góc vuông ở cùng một cạnh bên",["bốn góc vuông","ba góc vuông","không có góc vuông nào"],"Một cạnh bên vuông góc với hai đáy nên tạo ra hai góc vuông."],
+["Biết diện tích S và chiều cao h của hình thang. Tổng độ dài hai đáy bằng:","S × 2 : h",["S : h : 2","S × h : 2","S × 2 × h"],"Từ S = (a + b) × h : 2 suy ra a + b = S × 2 : h."],
+["Đoạn thẳng nối tâm với một điểm bất kì trên đường tròn gọi là:","bán kính",["đường kính","chu vi","đường chéo"],"Đoạn thẳng nối tâm O với một điểm trên đường tròn là bán kính."],
+["Đoạn thẳng đi qua tâm và nối hai điểm trên đường tròn gọi là:","đường kính",["bán kính","chu vi","đường chéo"],"Đoạn thẳng đi qua tâm, hai đầu nằm trên đường tròn là đường kính."],
+["Trong một đường tròn, đường kính d và bán kính r có quan hệ:","d = r × 2",["d = r : 2","d = r + 2","r = d × 2"],"Đường kính dài gấp 2 lần bán kính: d = r × 2 (hay r = d : 2)."],
+["Trong một đường tròn, các bán kính:","đều bằng nhau",["dài ngắn khác nhau","dài hơn đường kính","bằng hai lần đường kính"],"Mọi bán kính của cùng một đường tròn đều bằng nhau."],
+["Trong các đoạn thẳng nối hai điểm bất kì trên một đường tròn, đoạn thẳng dài nhất là:","đường kính",["bán kính","nửa bán kính","đoạn thẳng không đi qua tâm"],"Đường kính đi qua tâm nên dài nhất trong các đoạn thẳng nối hai điểm của đường tròn."],
+["Chu vi C của hình tròn có bán kính r là:","C = r × 2 × 3,14",["C = r × r × 3,14","C = r × 3,14","C = r : 2 × 3,14"],"Chu vi hình tròn bằng bán kính nhân 2 rồi nhân 3,14."],
+["Chu vi C của hình tròn có đường kính d là:","C = d × 3,14",["C = d × d × 3,14","C = d : 3,14","C = d × 2 × 3,14"],"Chu vi hình tròn bằng đường kính nhân 3,14."],
+["Diện tích S của hình tròn có bán kính r là:","S = r × r × 3,14",["S = r × 2 × 3,14","S = d × 3,14","S = r × 3,14"],"Diện tích hình tròn bằng bán kính nhân bán kính rồi nhân 3,14."]],
+p:[[1,'m',0],[1,'m',1],[1,'m',6],[1,'m',7],[1,'m',8],[1,'m',9],[1,'m',10],[1,'m',0],[1,'m',6],[1,'m',8],[1,'t',1],[1,'t',0],[1,'t',6],[1,'t',7],[1,'t',8],[1,'t',11],[1,'t',9],[1,'t',1],[1,'t',7],[1,'t',8],[2,'m',2],[2,'m',3],[2,'m',2],[2,'m',3],[2,'t',3],[2,'t',2],[2,'t',3],[2,'t',2],[3,'t',4],[3,'t',5],[3,'t',4],[3,'t',5],[3,'t',4],[3,'t',5]],
 g:[function(){var a=r(4,20),h=r(3,15),s=a*h/2;return{q:'Tam giác có đáy '+a+' cm, chiều cao '+h+' cm. Tính diện tích tam giác (cm²).',a:N(s),w:[N(a*h),N(a+h),N(a*h*2),N(a*h/4)],s:'S = '+a+' × '+h+' : 2 = '+N(s)+' cm².'}},
 function(){var a=r(3,10),b=a+r(2,8),h=r(2,12),s=(a+b)*h/2;return{q:'Hình thang có đáy bé '+a+' cm, đáy lớn '+b+' cm, chiều cao '+h+' cm. Tính diện tích hình thang (cm²).',a:N(s),w:[N((a+b)*h),N(a*b*h/2),N(a+b+h),N((a+b)*h/4)],s:'S = ('+a+' + '+b+') × '+h+' : 2 = '+N(s)+' cm².'}},
 function(){var a=r(2,10)*2,h=r(3,15),s=a*h/2;return{q:'Tam giác có diện tích '+N(s)+' cm², đáy '+a+' cm. Tính chiều cao tam giác (cm).',a:N(h),w:[N(s/a),N(s*a/2),N(a*h),N(s*2)],s:'h = S × 2 : đáy = '+N(s)+' × 2 : '+a+' = '+h+' cm.'}},
 function(){var a=r(3,10),b=a+r(2,8),h=r(2,10)*2,s=(a+b)*h/2;return{q:'Hình thang có diện tích '+N(s)+' cm², chiều cao '+h+' cm, đáy lớn '+b+' cm. Tính độ dài đáy bé (cm).',a:N(a),w:[N(2*s/h),N(s/h-b),N(2*s/h+b),N(s/h)],s:'Tổng hai đáy: '+N(s)+' × 2 : '+h+' = '+N(2*s/h)+' cm. Đáy bé: '+N(2*s/h)+' − '+b+' = '+a+' cm.'}},
 function(){var a=r(3,10),b=a+r(2,8),h=r(2,10)*2,k=pk([2,3,4,5]),s=(a+b)*h/2;return{q:'Thửa ruộng hình thang có đáy bé '+a+' m, đáy lớn '+b+' m, chiều cao '+h+' m. Cứ 1 m² trồng được '+k+' cây rau. Hỏi cả thửa ruộng trồng được bao nhiêu cây rau?',a:N(s*k),s:'Diện tích: ('+a+' + '+b+') × '+h+' : 2 = '+N(s)+' m². Số cây: '+N(s)+' × '+k+' = '+N(s*k)+' cây.'}},
-function(){var a=r(3,12)*2,h=r(3,12);return{q:'Tấm biển hình tam giác đáy '+a+' dm, chiều cao '+h+' dm. Người ta sơn một mặt biển, mỗi đề-xi-mét vuông hết 500 đồng. Hỏi hết bao nhiêu đồng tiền sơn?',a:N(a*h/2*500),s:'Diện tích: '+a+' × '+h+' : 2 = '+N(a*h/2)+' dm². Tiền sơn: '+N(a*h/2)+' × 500 = '+N(a*h/2*500)+' đồng.'}}],
+function(){var a=r(3,12)*2,h=r(3,12);return{q:'Tấm biển hình tam giác đáy '+a+' dm, chiều cao '+h+' dm. Người ta sơn một mặt biển, mỗi đề-xi-mét vuông hết 500 đồng. Hỏi hết bao nhiêu đồng tiền sơn?',a:N(a*h/2*500),s:'Diện tích: '+a+' × '+h+' : 2 = '+N(a*h/2)+' dm². Tiền sơn: '+N(a*h/2)+' × 500 = '+N(a*h/2*500)+' đồng.'}},
+function(){var r_=pk([2,3,4,5,6,7,8,9,10,12,1.5,2.5]);return{q:'Hình tròn có bán kính '+N(r_)+' cm. Tính chu vi hình tròn (cm).',a:N(r_*2*3.14),w:[N(r_*3.14),N(r_*r_*3.14),N(r_*2),N(r_*4*3.14)],s:'C = r × 2 × 3,14 = '+N(r_)+' × 2 × 3,14 = '+N(r_*2*3.14)+' (cm).'}},
+function(){var d=r(4,30);return{q:'Hình tròn có đường kính '+d+' cm. Tính chu vi hình tròn (cm).',a:N(d*3.14),w:[N(d*2*3.14),N(d*d*3.14),N(d*3.14/2),N(d+3.14)],s:'C = d × 3,14 = '+d+' × 3,14 = '+N(d*3.14)+' (cm).'}},
+function(){var r_=pk([2,3,4,5,6,7,8,9,10,1.5,2.5]);return{q:'Hình tròn có bán kính '+N(r_)+' dm. Tính diện tích hình tròn (dm²).',a:N(r_*r_*3.14),w:[N(r_*2*3.14),N(r_*3.14),N(r_*r_*3.14*2),N(r_*r_)],s:'S = r × r × 3,14 = '+N(r_)+' × '+N(r_)+' × 3,14 = '+N(r_*r_*3.14)+' (dm²).'}},
+function(){if(r(0,1)){var R=r(2,15);return{q:'Hình tròn có bán kính '+R+' cm. Đường kính của hình tròn là bao nhiêu xăng-ti-mét?',a:N(R*2),w:[N(R/2),N(R),N(R*4)],s:'d = r × 2 = '+R+' × 2 = '+N(R*2)+' (cm).'}}var D=r(2,15)*2;return{q:'Hình tròn có đường kính '+D+' cm. Bán kính của hình tròn là bao nhiêu xăng-ti-mét?',a:N(D/2),w:[N(D*2),N(D),N(D/4)],s:'r = d : 2 = '+D+' : 2 = '+N(D/2)+' (cm).'}},
+function(){var a=r(5,12),b=r(5,12),c=r(Math.abs(a-b)+1,a+b-1);return{q:'Tam giác có ba cạnh dài '+a+' cm, '+b+' cm và '+c+' cm. Tính chu vi tam giác (cm).',a:N(a+b+c),w:[N(a+b),N(a*b+c),N(a+b+c+a),N((a+b+c)/2)],s:'P = a + b + c = '+a+' + '+b+' + '+c+' = '+N(a+b+c)+' (cm).'}},
+function(){var r_=r(2,15),C=r_*2*3.14;return{q:'Hình tròn có chu vi '+N(C)+' cm. Tính bán kính hình tròn (cm).',a:N(r_),w:[N(2*r_),N(r_/2),N(r_*3.14),N(r_+2)],s:'Đường kính: '+N(C)+' : 3,14 = '+N(2*r_)+' (cm). Bán kính: '+N(2*r_)+' : 2 = '+N(r_)+' (cm).'}}],
 x:[
 [function(){var a=r(3,15),h=r(3,12),s=a*h/2;return{q:'Tam giác có diện tích '+N(s)+' cm², chiều cao '+h+' cm. Tính độ dài cạnh đáy ứng với chiều cao đó (cm).',a:N(a),w:[N(s/h),N(s*h/2),N(s*2),N(s*h)],s:'a = S × 2 : h = '+N(s)+' × 2 : '+h+' = '+N(a)+' cm.'}},'m'],
 [function(){var a=r(5,30),h=r(4,20),s=a*h/2;return{q:'Mảnh đất hình tam giác có diện tích '+N(s)+' m², chiều cao '+h+' m. Tính độ dài cạnh đáy của mảnh đất (m).',a:N(a),s:'Cạnh đáy = '+N(s)+' × 2 : '+h+' = '+N(a)+' m.'}},'t'],
@@ -91,11 +113,12 @@ x:[
 ]}
 ];
 var PG=4;
-var ALL=[["🧮", "Ôn tập và bổ sung", "#ff7a45"], ["🔢", "Số thập phân", "#8b5cf6"], ["📐", "Đơn vị đo diện tích", "#0ea5a4"], ["➕", "Các phép tính với số thập phân", "#e11d74"], ["🔺", "Hình tam giác, hình thang", "#2563eb"]];
-function mcb(q,a,w,s,sec){var o=[a];(w||[]).forEach(function(x){if(o.indexOf(x)<0&&o.length<4)o.push(x)});o.sort(function(){return Math.random()-.5});return{t:'mc',q:q,o:o,c:o.indexOf(a),s:s,sec:sec}}
+var ALL=[["🧮", "Ôn tập và bổ sung", "#ff7a45"], ["🔢", "Số thập phân", "#8b5cf6"], ["📐", "Đơn vị đo diện tích", "#0ea5a4"], ["➕", "Các phép tính với số thập phân", "#e11d74"], ["🔺", "Hình học: tam giác, hình thang, hình tròn", "#2563eb"]];
+function build(i){var t=T[i];if(!t.p)return build0(i);var g=t.g,L=[];t.m.forEach(function(x){L.push(mcb(x[0],x[1],x[2],x[3],0))});t.p.forEach(function(e){L.push((e[1]=='m'?mq:tq)(g[e[2]],e[0]))});(t.x||[]).forEach(function(e){L.push((e[1]=='m'?mq:tq)(e[0],4))});return L}
+function mcb(q,a,w,s,sec){var o=[a];(w||[]).forEach(function(x){if(o.indexOf(x)<0&&o.length<4)o.push(x)});if(/^[\d\s,]+$/.test(a)){var bs=parseFloat(a.replace(/\s/g,'').replace(',','.')),stp=Math.abs(bs)>=1000?100:1,k2=[1,-1,2,-2,3,5,10];for(var j=0;j<k2.length&&o.length<4;j++){var c=N(bs+k2[j]*stp);if(bs+k2[j]*stp>0&&o.indexOf(c)<0)o.push(c)}}o.sort(function(){return Math.random()-.5});return{t:'mc',q:q,o:o,c:o.indexOf(a),s:s,sec:sec}}
 function mq(g,sec){var x=g();return mcb(x.q,x.a,x.w,x.s,sec)}
 function tq(g,sec){var x=g();return{t:'tl',q:x.q,a:x.a,s:x.s,sec:sec}}
-function build(i){var t=T[i],g=t.g,L=[];
+function build0(i){var t=T[i],g=t.g,L=[];
  t.m.forEach(function(x){L.push(mcb(x[0],x[1],x[2],x[3],0))});
  [0,1,0,1,0,1,0].forEach(function(k){L.push(mq(g[k],1))});[1,0,1,0].forEach(function(k){L.push(tq(g[k],1))});
  [2,3,2,3].forEach(function(k){L.push(mq(g[k],2))});[3,2,3,2].forEach(function(k){L.push(tq(g[k],2))});
@@ -103,7 +126,7 @@ function build(i){var t=T[i],g=t.g,L=[];
 var Q=[],S=T.map(function(){return[]}),cur=0,LT="ABCD";
 function $(i){return document.getElementById(i)}
 function val(s){s=String(s).replace(/\s/g,'').replace(/,/g,'.').replace(/[^\d.\/-]/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');if(s.indexOf('/')>-1){var p=s.split('/');return p[0]/p[1]}return parseFloat(s)}
-function cnt(i){return 30+(T[i].x?T[i].x.length:0)}
+function cnt(i){return (Q[i]||(Q[i]=build(i))).length}
 function stat(i){var d=0,ok=0;S[i].forEach(function(v){if(v){d++;if(v.ok)ok++}});return{d:d,r:ok}}
 function upd(){var R=0;S.forEach(function(_,i){R+=stat(i).r});$("total").textContent=R;$("tmax").textContent="/ "+T.reduce(function(s,_,i){return s+cnt(i)},0)+" câu";
  var x=stat(cur),n=cnt(cur);$("pb").style.width=(x.d/n*100)+"%";
@@ -111,8 +134,8 @@ function upd(){var R=0;S.forEach(function(_,i){R+=stat(i).r});$("total").textCon
 function render(){var t=T[cur],Qs=Q[cur]||(Q[cur]=build(cur)),h='<h2>'+t.ic+' '+t.n+'</h2>',last=-1;
  document.documentElement.style.setProperty("--c",t.c);$("pb").style.background=t.c;
  $("tabs").innerHTML=ALL.map(function(x,i){return'<a class="tab" href="chu-de-'+(i+1)+'.html" style="text-decoration:none;'+(i==PG?'background:'+x[2]+';border-color:'+x[2]+';color:#fff':'')+'">'+x[0]+' Chủ đề '+(i+1)+'</a>'}).join("")+'<a class="tab" href="index.html" style="text-decoration:none">🏠 Trang chủ</a>';
- $("chips").innerHTML=SEC.map(function(s,k){return k>3&&!t.x?'':'<button class="chip" onclick="document.getElementById(\'s'+k+'\').scrollIntoView({behavior:\'smooth\'})">'+s[0]+' '+s[1]+'</button>'}).join("");
- Qs.forEach(function(x,i){if(x.sec!=last){last=x.sec;h+='<h2 id="s'+x.sec+'"><span>'+SEC[x.sec][0]+'</span>'+SEC[x.sec][1]+'</h2>';if(x.sec==0)h+='<div class="box">'+t.th+'</div>'}
+ $("chips").innerHTML=SEC.map(function(s,k){return k>3&&!t.x?'':'<button class="chip" onclick="document.getElementById(\'s'+k+'\').scrollIntoView({behavior:\'smooth\'})">'+s[0]+' '+((t.sn&&t.sn[k])||s[1])+'</button>'}).join("");
+ Qs.forEach(function(x,i){if(x.sec!=last){last=x.sec;h+='<h2 id="s'+x.sec+'"><span>'+SEC[x.sec][0]+'</span>'+((t.sn&&t.sn[x.sec])||SEC[x.sec][1])+'</h2>';if(x.sec==0)h+='<div class="box">'+t.th+'</div>'}
   var a=S[cur][i],cl=a?(a.ok?' ok':' no'):'';
   if(x.t=='mc'){h+='<div class="q'+cl+'"><div class="qh"><span class="qn">Câu '+(i+1)+'</span><div class="qt">'+x.q+'</div></div><div class="opts">'+x.o.map(function(o,j){var c='';if(a){if(j==x.c)c=' right';else if(j==a.pick)c=' wrong'}return'<button class="opt'+c+'"'+(a?' disabled':'')+' onclick="pick('+i+','+j+')"><b>'+LT[j]+'</b>'+o+'</button>'}).join("")+'</div>'+(a?(a.ok?'<div class="fb ok">✅ Chính xác! '+x.s+'</div>':'<div class="fb no hl"><b>❌ Chưa đúng. Đáp án đúng là '+LT[x.c]+'.</b><br>💡 <b>Giải thích:</b> <mark>'+x.s+'</mark></div>'):'')+'</div>'}
   else{h+='<div class="q'+cl+'"><div class="qh"><span class="qn">Câu '+(i+1)+'</span><div class="qt">'+x.q+'</div></div><div class="row"><input id="in'+i+'" placeholder="Nhập đáp án của em…" value="'+(a?a.v:'')+'"'+(a&&a.ok?' disabled':'')+' onkeydown="if(event.key===\'Enter\')chk('+i+')"><button class="btn" onclick="chk('+i+')">Kiểm tra</button></div>'+(a?'<div class="fb '+(a.ok?'ok':'no')+'">'+(a.ok?'✅ Đúng rồi! '+x.s:a.tries>=2?'❌ Chưa đúng. 💡 Lời giải: '+x.s:'❌ Chưa đúng, em thử lại nhé.'):'')+'</div></div>'}});

@@ -79,11 +79,12 @@ function(){var y=pk([1.5,2.1,2.5,1.2,0.8]),k=r(3,12),L=k*y;return{q:'Một mản
 function(){var x=r(11,59)/10,p=r(10,25)*1000,t=Math.round(x*p);return{q:'Mua '+N(x)+' kg thịt, giá mỗi ki-lô-gam là '+N(p)+' đồng. Hỏi phải trả bao nhiêu đồng?',a:N(t),s:N(p)+' × '+N(x)+' = '+N(t)+' (đồng).'}}]}
 ];
 var PG=3;
-var ALL=[["🧮", "Ôn tập và bổ sung", "#ff7a45"], ["🔢", "Số thập phân", "#8b5cf6"], ["📐", "Đơn vị đo diện tích", "#0ea5a4"], ["➕", "Các phép tính với số thập phân", "#e11d74"], ["🔺", "Hình tam giác, hình thang", "#2563eb"]];
-function mcb(q,a,w,s,sec){var o=[a];(w||[]).forEach(function(x){if(o.indexOf(x)<0&&o.length<4)o.push(x)});o.sort(function(){return Math.random()-.5});return{t:'mc',q:q,o:o,c:o.indexOf(a),s:s,sec:sec}}
+var ALL=[["🧮", "Ôn tập và bổ sung", "#ff7a45"], ["🔢", "Số thập phân", "#8b5cf6"], ["📐", "Đơn vị đo diện tích", "#0ea5a4"], ["➕", "Các phép tính với số thập phân", "#e11d74"], ["🔺", "Hình học: tam giác, hình thang, hình tròn", "#2563eb"]];
+function build(i){var t=T[i];if(!t.p)return build0(i);var g=t.g,L=[];t.m.forEach(function(x){L.push(mcb(x[0],x[1],x[2],x[3],0))});t.p.forEach(function(e){L.push((e[1]=='m'?mq:tq)(g[e[2]],e[0]))});(t.x||[]).forEach(function(e){L.push((e[1]=='m'?mq:tq)(e[0],4))});return L}
+function mcb(q,a,w,s,sec){var o=[a];(w||[]).forEach(function(x){if(o.indexOf(x)<0&&o.length<4)o.push(x)});if(/^[\d\s,]+$/.test(a)){var bs=parseFloat(a.replace(/\s/g,'').replace(',','.')),stp=Math.abs(bs)>=1000?100:1,k2=[1,-1,2,-2,3,5,10];for(var j=0;j<k2.length&&o.length<4;j++){var c=N(bs+k2[j]*stp);if(bs+k2[j]*stp>0&&o.indexOf(c)<0)o.push(c)}}o.sort(function(){return Math.random()-.5});return{t:'mc',q:q,o:o,c:o.indexOf(a),s:s,sec:sec}}
 function mq(g,sec){var x=g();return mcb(x.q,x.a,x.w,x.s,sec)}
 function tq(g,sec){var x=g();return{t:'tl',q:x.q,a:x.a,s:x.s,sec:sec}}
-function build(i){var t=T[i],g=t.g,L=[];
+function build0(i){var t=T[i],g=t.g,L=[];
  t.m.forEach(function(x){L.push(mcb(x[0],x[1],x[2],x[3],0))});
  [0,1,0,1,0,1,0].forEach(function(k){L.push(mq(g[k],1))});[1,0,1,0].forEach(function(k){L.push(tq(g[k],1))});
  [2,3,2,3].forEach(function(k){L.push(mq(g[k],2))});[3,2,3,2].forEach(function(k){L.push(tq(g[k],2))});
@@ -91,7 +92,7 @@ function build(i){var t=T[i],g=t.g,L=[];
 var Q=[],S=T.map(function(){return[]}),cur=0,LT="ABCD";
 function $(i){return document.getElementById(i)}
 function val(s){s=String(s).replace(/\s/g,'').replace(/,/g,'.').replace(/[^\d.\/-]/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');if(s.indexOf('/')>-1){var p=s.split('/');return p[0]/p[1]}return parseFloat(s)}
-function cnt(i){return 30+(T[i].x?T[i].x.length:0)}
+function cnt(i){return (Q[i]||(Q[i]=build(i))).length}
 function stat(i){var d=0,ok=0;S[i].forEach(function(v){if(v){d++;if(v.ok)ok++}});return{d:d,r:ok}}
 function upd(){var R=0;S.forEach(function(_,i){R+=stat(i).r});$("total").textContent=R;$("tmax").textContent="/ "+T.reduce(function(s,_,i){return s+cnt(i)},0)+" câu";
  var x=stat(cur),n=cnt(cur);$("pb").style.width=(x.d/n*100)+"%";
@@ -99,8 +100,8 @@ function upd(){var R=0;S.forEach(function(_,i){R+=stat(i).r});$("total").textCon
 function render(){var t=T[cur],Qs=Q[cur]||(Q[cur]=build(cur)),h='<h2>'+t.ic+' '+t.n+'</h2>',last=-1;
  document.documentElement.style.setProperty("--c",t.c);$("pb").style.background=t.c;
  $("tabs").innerHTML=ALL.map(function(x,i){return'<a class="tab" href="chu-de-'+(i+1)+'.html" style="text-decoration:none;'+(i==PG?'background:'+x[2]+';border-color:'+x[2]+';color:#fff':'')+'">'+x[0]+' Chủ đề '+(i+1)+'</a>'}).join("")+'<a class="tab" href="index.html" style="text-decoration:none">🏠 Trang chủ</a>';
- $("chips").innerHTML=SEC.map(function(s,k){return k>3&&!t.x?'':'<button class="chip" onclick="document.getElementById(\'s'+k+'\').scrollIntoView({behavior:\'smooth\'})">'+s[0]+' '+s[1]+'</button>'}).join("");
- Qs.forEach(function(x,i){if(x.sec!=last){last=x.sec;h+='<h2 id="s'+x.sec+'"><span>'+SEC[x.sec][0]+'</span>'+SEC[x.sec][1]+'</h2>';if(x.sec==0)h+='<div class="box">'+t.th+'</div>'}
+ $("chips").innerHTML=SEC.map(function(s,k){return k>3&&!t.x?'':'<button class="chip" onclick="document.getElementById(\'s'+k+'\').scrollIntoView({behavior:\'smooth\'})">'+s[0]+' '+((t.sn&&t.sn[k])||s[1])+'</button>'}).join("");
+ Qs.forEach(function(x,i){if(x.sec!=last){last=x.sec;h+='<h2 id="s'+x.sec+'"><span>'+SEC[x.sec][0]+'</span>'+((t.sn&&t.sn[x.sec])||SEC[x.sec][1])+'</h2>';if(x.sec==0)h+='<div class="box">'+t.th+'</div>'}
   var a=S[cur][i],cl=a?(a.ok?' ok':' no'):'';
   if(x.t=='mc'){h+='<div class="q'+cl+'"><div class="qh"><span class="qn">Câu '+(i+1)+'</span><div class="qt">'+x.q+'</div></div><div class="opts">'+x.o.map(function(o,j){var c='';if(a){if(j==x.c)c=' right';else if(j==a.pick)c=' wrong'}return'<button class="opt'+c+'"'+(a?' disabled':'')+' onclick="pick('+i+','+j+')"><b>'+LT[j]+'</b>'+o+'</button>'}).join("")+'</div>'+(a?(a.ok?'<div class="fb ok">✅ Chính xác! '+x.s+'</div>':'<div class="fb no hl"><b>❌ Chưa đúng. Đáp án đúng là '+LT[x.c]+'.</b><br>💡 <b>Giải thích:</b> <mark>'+x.s+'</mark></div>'):'')+'</div>'}
   else{h+='<div class="q'+cl+'"><div class="qh"><span class="qn">Câu '+(i+1)+'</span><div class="qt">'+x.q+'</div></div><div class="row"><input id="in'+i+'" placeholder="Nhập đáp án của em…" value="'+(a?a.v:'')+'"'+(a&&a.ok?' disabled':'')+' onkeydown="if(event.key===\'Enter\')chk('+i+')"><button class="btn" onclick="chk('+i+')">Kiểm tra</button></div>'+(a?'<div class="fb '+(a.ok?'ok':'no')+'">'+(a.ok?'✅ Đúng rồi! '+x.s:a.tries>=2?'❌ Chưa đúng. 💡 Lời giải: '+x.s:'❌ Chưa đúng, em thử lại nhé.'):'')+'</div></div>'}});
