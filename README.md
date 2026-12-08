@@ -1,7 +1,6 @@
 # Ôn tập toán lớp 5 học kì I
 
 Thông tin: Quỳnh Nga - 0975786056
-S1.05 Vinhomes Ocean park
 
 Bài tập tương tác (trắc nghiệm + tự luận) chia theo 5 chủ đề, chạy trực tiếp trên trình duyệt.
 

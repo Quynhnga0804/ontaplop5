@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ôn tập toán lớp 5 học kì I – Đổi đơn vị đo diện tích</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff8ec;--card:#fff;--ink:#2b2a4c;--mute:#6b6a8a;--line:#eadfc8;--ok:#1fa971;--okbg:#e3f8ee;--no:#e5484d;--nobg:#fdeaea;--c:#ff7a45;--cbg:#fff0e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b2e;--card:#2a2942;--ink:#f3f1ff;--mute:#a9a7c9;--line:#3d3b5c;--okbg:#17382d;--nobg:#3d2226;--cbg:#33304f;color-scheme:dark}}
@@ -13,9 +13,11 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito','Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.5}
 .wrap{max-width:820px;margin:0 auto;padding:16px}
-header{background:linear-gradient(135deg,#ff7a45,#ffb43c);color:#fff;border-radius:22px;padding:20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-header h1{margin:0;font-size:1.5rem;font-weight:800}header p{margin:2px 0 0;font-size:.95rem}
-.score{background:rgba(255,255,255,.25);border-radius:16px;padding:8px 16px;text-align:center;font-weight:800}.score b{font-size:1.6rem;display:block}
+header{background:#f5ead6;color:#5a4632;border:1.5px solid #e6d5b8;border-radius:22px;padding:18px 22px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-family:'Quicksand','Nunito','Segoe UI',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header{background:#3b3427;border-color:#52472f;color:#f3e8d4}:root:not([data-theme="light"]) .score,:root:not([data-theme="light"]) header .chip{background:rgba(243,232,212,.14)!important}}
+header a{color:inherit;text-decoration:none}
+header h1{margin:0;font-size:1.45rem;font-weight:700;letter-spacing:.2px}header p{margin:4px 0 0;font-size:1rem;font-weight:600;line-height:1.5}
+.score{background:rgba(139,105,60,.12);border-radius:16px;padding:8px 16px;text-align:center;font-weight:700}.score b{font-size:1.6rem;display:block}
 .tabs,.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px}
 .tab,.chip{flex:0 0 auto;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}
 .chip{font-size:.85rem;padding:4px 12px;background:var(--cbg)}
@@ -52,8 +54,8 @@ input:focus{outline:none;border-color:var(--c)}
 </head>
 <body>
 <div class="wrap">
-<header><div><h1>📚 Ôn tập toán lớp 5 học kì I</h1><p>Thông tin: Quỳnh Nga - <a href="tel:0975786056" style="color:#fff;font-weight:800;text-decoration:none">0975786056</a></p></div>
-<button class="chip" id="snd" style="background:rgba(255,255,255,.25);color:#fff;border-color:transparent">🔊 Âm thanh: Bật</button><div class="score">Điểm<b id="total">0</b><span id="tmax"></span></div></header>
+<header><div><h1>📚 Ôn tập toán lớp 5 học kì I</h1><p>Cô Quỳnh Nga - <a href="tel:0975786056">0975.786.056</a><br>S1.05 Vinhomes Ocean Park</p></div>
+<button class="chip" id="snd" style="background:rgba(139,105,60,.12);color:inherit;border-color:transparent;font-family:inherit">🔊 Âm thanh: Bật</button><div class="score">Điểm<b id="total">0</b><span id="tmax"></span></div></header>
 <div class="tabs" id="tabs"></div>
 <div class="chips" id="chips"></div>
 <div class="bar"><i id="pb"></i></div><div class="meta" id="meta"></div>
