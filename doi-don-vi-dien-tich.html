@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn tập toán lớp 5 học kì I – Đổi đơn vị đo diện tích</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#2b2a4c;--mute:#6b6a8a;--line:#eadfc8;--ok:#1fa971;--okbg:#e3f8ee;--no:#e5484d;--nobg:#fdeaea;--c:#ff7a45;--cbg:#fff0e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b2e;--card:#2a2942;--ink:#f3f1ff;--mute:#a9a7c9;--line:#3d3b5c;--okbg:#17382d;--nobg:#3d2226;--cbg:#33304f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1b2e;--card:#2a2942;--ink:#f3f1ff;--mute:#a9a7c9;--line:#3d3b5c;--okbg:#17382d;--nobg:#3d2226;--cbg:#33304f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito','Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#ff7a45,#ffb43c);color:#fff;border-radius:22px;padding:20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{margin:0;font-size:1.5rem;font-weight:800}header p{margin:2px 0 0;font-size:.95rem}
+.score{background:rgba(255,255,255,.25);border-radius:16px;padding:8px 16px;text-align:center;font-weight:800}.score b{font-size:1.6rem;display:block}
+.tabs,.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px}
+.tab,.chip{flex:0 0 auto;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}
+.chip{font-size:.85rem;padding:4px 12px;background:var(--cbg)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--c);border-radius:99px;transition:width .3s}
+.meta{color:var(--mute);font-size:.9rem}
+h2{margin:22px 0 10px;font-size:1.2rem;display:flex;align-items:center;gap:8px}
+h2 span{background:var(--c);color:#fff;border-radius:10px;padding:2px 10px;font-size:1rem}
+.box{background:var(--cbg);border:2px dashed var(--c);border-radius:16px;padding:12px 18px;margin-bottom:12px}
+.box .tt{font-weight:800;color:var(--c);margin:10px 0 2px;font-size:1.05rem}.box .tt:first-child{margin-top:0}
+.box ul{margin:0;padding-left:22px}.box li{margin:5px 0}.box li::marker{color:var(--c)}
+.q{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:18px;padding:14px 16px 16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.qh{background:var(--cbg);border-radius:14px;padding:10px 14px 12px;margin-bottom:12px}
+.qn{display:inline-block;background:var(--c);color:#fff;font-weight:800;font-size:.9rem;border-radius:999px;padding:2px 14px;margin-bottom:6px;letter-spacing:.3px}
+.qt{font-size:1.18rem;font-weight:800;line-height:1.55}.q.ok{border-color:var(--ok)}.q.no{border-color:var(--no)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.opt{display:flex;gap:8px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--cbg);color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt b{background:var(--c);color:#fff;border-radius:8px;min-width:26px;height:26px;display:grid;place-items:center;font-size:.85rem}
+.opt.right{background:var(--okbg);border-color:var(--ok)}.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:140px;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;background:var(--cbg);color:var(--ink)}
+input:focus{outline:none;border-color:var(--c)}
+.btn{border:0;background:var(--c);color:#fff;border-radius:12px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.fb{margin-top:10px;border-radius:12px;padding:9px 12px;font-size:.95rem}.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb.hl{border:3px solid var(--no);border-left-width:10px;font-size:1.05rem;padding:12px 14px;animation:pop .45s ease}
+.fb.hl mark{background:#ffe066;color:#2b2a4c;padding:2px 8px;border-radius:8px;font-weight:800;display:inline-block;margin-top:4px}
+@keyframes pop{0%{transform:scale(.96);opacity:.4}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+.end{text-align:center;margin:20px 0 40px}
+.thw{overflow-x:auto;margin:8px 0 4px}.thtab{width:100%;min-width:520px;border-collapse:collapse;text-align:center;font-size:.95rem;background:var(--card)}
+.thtab th,.thtab td{border:1.5px solid var(--c);padding:6px 4px;line-height:1.5}.thtab th{background:var(--c);color:#fff}.thtab tr.u td{font-weight:800;color:var(--c)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>📚 Ôn tập toán lớp 5 học kì I</h1><p>Thông tin: Quỳnh Nga - <a href="tel:0975786056" style="color:#fff;font-weight:800;text-decoration:none">0975786056</a></p></div>
+<button class="chip" id="snd" style="background:rgba(255,255,255,.25);color:#fff;border-color:transparent">🔊 Âm thanh: Bật</button><div class="score">Điểm<b id="total">0</b><span id="tmax"></span></div></header>
+<div class="tabs" id="tabs"></div>
+<div class="chips" id="chips"></div>
+<div class="bar"><i id="pb"></i></div><div class="meta" id="meta"></div>
+<div id="view"></div>
+<div class="end"><button class="btn ghost" id="reset">🔄 Đề mới (đổi số liệu) cho chủ đề này</button></div>
+</div>
+<script>
+var r=function(a,b){return a+Math.floor(Math.random()*(b-a+1))},pk=function(a){return a[r(0,a.length-1)]},gc=function(a,b){return b?gc(b,a%b):a};
+var N=function(x){x=Math.round(x*1e4)/1e4;var s=String(x).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ');return s.join(',')};
+var F=function(n,d){var g=gc(n,d);n/=g;d/=g;return d==1?N(n):n+'/'+d};
+var SEC=[['📖','Ôn lý thuyết'],['🔢','Đổi đơn vị – kết quả là số tự nhiên'],['🔹','Đổi đơn vị – viết dưới dạng số thập phân']];
+var U=['km²','hm²','dam²','m²','dm²','cm²','mm²'];
+var T=[
+{n:"Đổi đơn vị đo diện tích",ic:"📐",c:"#0ea5a4",
+th:"<div class='tt'>📌 Bảng đơn vị đo diện tích</div><ul><li>km² – hm² – dam² – m² – dm² – cm² – mm².</li><li>Hai đơn vị liền kề nhau: đơn vị lớn gấp <b>100</b> lần đơn vị bé.</li><li>Đơn vị bé bằng 1/100 đơn vị lớn hơn tiếp liền.</li></ul><div class='thw'><table class='thtab'><tr><th colspan='3'>Lớn hơn mét vuông</th><th>mét vuông</th><th colspan='3'>Nhỏ hơn mét vuông</th></tr><tr class='u'><td>km²</td><td>hm²</td><td>dam²</td><td>m²</td><td>dm²</td><td>cm²</td><td>mm²</td></tr><tr><td>1 km²<br>= 100 hm²</td><td>1 hm²<br>= 100 dam²</td><td>1 dam²<br>= 100 m²</td><td>1 m²<br>= 100 dm²</td><td>1 dm²<br>= 100 cm²</td><td>1 cm²<br>= 100 mm²</td><td>1 mm²</td></tr></table></div><div class='tt'>📌 Héc-ta</div><ul><li>Héc-ta viết tắt là <b>ha</b>.</li><li><b>1 ha = 1 hm² = 10 000 m²</b>; 1 km² = 100 ha.</li></ul><div class='tt'>📌 Cách đổi đơn vị</div><ul><li>Đổi từ đơn vị lớn sang đơn vị bé: <b>nhân với 100</b> cho mỗi bậc (kết quả thường là số tự nhiên).</li><li>Đổi từ đơn vị bé sang đơn vị lớn: <b>chia cho 100</b> cho mỗi bậc (có thể được số thập phân).</li><li>Số đo có hai tên đơn vị: đổi phần đơn vị bé ra đơn vị lớn rồi cộng lại. Ví dụ: 7 m² 36 dm² = 7,36 m²; 2 ha 24 dam² = 2,24 ha.</li><li>Chú ý: phần thập phân có 2 chữ số, ví dụ 2 m² 3 dm² = 2,03 m² (không phải 2,3 m²).</li></ul>",
+m:[["Trong bảng đơn vị đo diện tích, hai đơn vị liền kề nhau thì đơn vị lớn gấp đơn vị bé bao nhiêu lần?","100 lần",["10 lần","1 000 lần","2 lần"],"Với đơn vị đo diện tích, hai đơn vị liền kề hơn kém nhau 100 lần (với độ dài và khối lượng mới là 10 lần)."],
+["Trong bảng đơn vị đo diện tích, đơn vị bé bằng bao nhiêu đơn vị lớn hơn tiếp liền?","1/100 đơn vị lớn",["1/10 đơn vị lớn","1/1 000 đơn vị lớn","1/2 đơn vị lớn"],"Đơn vị lớn gấp 100 lần đơn vị bé nên đơn vị bé bằng 1/100 đơn vị lớn."],
+["Dãy đơn vị đo diện tích nào được xếp từ lớn đến bé?","km², hm², dam², m², dm², cm², mm²",["km², dam², hm², m², dm², cm², mm²","mm², cm², dm², m², dam², hm², km²","km², hm², m², dam², dm², cm², mm²"],"Thứ tự từ lớn đến bé: km², hm², dam², m², dm², cm², mm²."],
+["Héc-ta viết tắt là:","ha",["hm","hg","hl"],"Héc-ta kí hiệu là ha."],
+["Kết quả nào sau đây đúng?","1 ha = 1 hm² = 10 000 m²",["1 ha = 1 hm² = 100 m²","1 ha = 1 dam² = 10 000 m²","1 ha = 1 km² = 10 000 m²"],"1 ha = 1 hm² và 1 hm² = 100 dam² = 10 000 m²."],
+["1 km² bằng bao nhiêu héc-ta?","100 ha",["10 ha","1 000 ha","10 000 ha"],"1 km² = 100 hm² và 1 hm² = 1 ha nên 1 km² = 100 ha."],
+["1 m² bằng bao nhiêu xăng-ti-mét vuông?","10 000 cm²",["100 cm²","1 000 cm²","1 000 000 cm²"],"Từ m² xuống cm² qua 2 bậc (m² → dm² → cm²): 100 × 100 = 10 000."],
+["Muốn đổi từ đơn vị lớn sang đơn vị bé liền kề (trong bảng đơn vị đo diện tích), ta:","nhân với 100",["chia cho 100","nhân với 10","chia cho 10"],"Đơn vị lớn gấp 100 lần đơn vị bé nên đổi sang đơn vị bé liền kề thì nhân với 100."]],
+p:[[1,'m',0],[1,'m',1],[1,'m',2],[1,'m',3],[1,'m',5],[1,'m',4],[1,'t',6],[1,'t',7],[1,'t',8],[1,'t',9],[1,'t',0],[2,'m',10],[2,'m',11],[2,'m',12],[2,'m',13],[2,'m',15],[2,'t',10],[2,'t',11],[2,'t',12],[2,'t',14],[2,'t',16],[2,'t',17]],
+g:[
+function(){var i=r(0,5),n=r(2,90);return{q:'Đổi: '+n+' '+U[i]+' = … '+U[i+1],a:N(n*100),w:[N(n*10),N(n*1000),N(n*10000),N(n)],s:'Hai đơn vị liền kề, đơn vị lớn gấp 100 lần đơn vị bé nên '+n+' '+U[i]+' = '+n+' × 100 = '+N(n*100)+' '+U[i+1]+'.'}},
+function(){var i=r(0,4),n=r(2,50);return{q:'Đổi: '+n+' '+U[i]+' = … '+U[i+2],a:N(n*10000),w:[N(n*100),N(n*1000),N(n*100000),N(n*10)],s:'Từ '+U[i]+' xuống '+U[i+2]+' phải qua 2 bậc, mỗi bậc nhân 100: '+n+' × 100 × 100 = '+N(n*10000)+' '+U[i+2]+'.'}},
+function(){var i=r(0,5),a=r(2,30),b=r(1,99);return{q:'Đổi: '+a+' '+U[i]+' '+b+' '+U[i+1]+' = … '+U[i+1],a:N(a*100+b),w:[N(a*1000+b),N(a*10+b),N(a*10000+b),N(a*100+b*10)],s:a+' '+U[i]+' = '+N(a*100)+' '+U[i+1]+'. Cộng thêm '+b+' '+U[i+1]+': '+N(a*100)+' + '+b+' = '+N(a*100+b)+' '+U[i+1]+'.'}},
+function(){var n=r(2,60);return{q:'Đổi: '+n+' ha = … m²',a:N(n*10000),w:[N(n*100),N(n*1000),N(n*100000),N(n*10)],s:'1 ha = 1 hm² = 10 000 m² nên '+n+' ha = '+n+' × 10 000 = '+N(n*10000)+' m².'}},
+function(){var n=r(2,40);return{q:'Đổi: '+n+' km² = … ha',a:N(n*100),w:[N(n*10),N(n*1000),N(n*10000),N(n)],s:'1 km² = 100 hm² = 100 ha nên '+n+' km² = '+n+' × 100 = '+N(n*100)+' ha.'}},
+function(){var i=r(0,5),m=r(2,90);return{q:'Đổi: '+N(m*100)+' '+U[i+1]+' = … '+U[i],a:N(m),w:[N(m*10),N(m*100),N(m*1000),N(m/10)],s:'Đơn vị bé bằng 1/100 đơn vị lớn liền trước nên chia cho 100: '+N(m*100)+' : 100 = '+N(m)+' '+U[i]+'.'}},
+function(){var a=r(2,20),b=r(1,95)*100;return{q:'Đổi: '+a+' ha '+N(b)+' m² = … m²',a:N(a*10000+b),w:[N(a*1000+b),N(a*100+b),N(a*10000+b*10),N(a*10+b)],s:a+' ha = '+N(a*10000)+' m². Cộng thêm '+N(b)+' m²: '+N(a*10000)+' + '+N(b)+' = '+N(a*10000+b)+' m².'}},
+function(){var a=r(2,30),b=r(1,99);return{q:'Đổi: '+a+' hm² '+b+' dam² = … dam²',a:N(a*100+b),w:[N(a*1000+b),N(a*10+b),N(a*10000+b),N(a*100+b*10)],s:a+' hm² = '+N(a*100)+' dam². Cộng thêm '+b+' dam²: '+N(a*100)+' + '+b+' = '+N(a*100+b)+' dam².'}},
+function(){var n=r(2,12);return{q:'Sân trường rộng '+n+' ha. Hỏi diện tích sân trường là bao nhiêu mét vuông?',a:N(n*10000),w:[N(n*100),N(n*1000),N(n*100000)],s:'1 ha = 10 000 m² nên '+n+' ha = '+n+' × 10 000 = '+N(n*10000)+' m².'}},
+function(){var n=r(2,9);return{q:'Đổi: '+n+' km² = … dam²',a:N(n*10000),w:[N(n*100),N(n*1000),N(n*1000000)],s:'1 km² = 100 hm² và 1 hm² = 100 dam² nên 1 km² = 10 000 dam². Vậy '+n+' km² = '+N(n*10000)+' dam².'}},
+function(){var i=r(0,5),n=r(3,99);return{q:'Đổi: '+n+' '+U[i+1]+' = … '+U[i]+' (viết dưới dạng số thập phân)',a:N(n/100),w:[N(n/10),N(n/1000),N(n*10),N(n)],s:'Đơn vị bé bằng 1/100 đơn vị lớn nên chia cho 100: '+n+' : 100 = '+N(n/100)+' '+U[i]+'.'}},
+function(){var i=r(0,5),a=r(1,20),b=r(1,99);return{q:'Viết dưới dạng số thập phân: '+a+' '+U[i]+' '+b+' '+U[i+1]+' = … '+U[i],a:N(a+b/100),w:[N(a+b/10),N(a+b/1000),N(a+b),N(a*100+b)],s:b+' '+U[i+1]+' = '+N(b/100)+' '+U[i]+'. Vậy '+a+' '+U[i]+' '+b+' '+U[i+1]+' = '+a+' + '+N(b/100)+' = '+N(a+b/100)+' '+U[i]+'.'}},
+function(){var a=r(2,30),b=r(1,99);return{q:'Viết dưới dạng số thập phân: '+a+' ha '+b+' dam² = … ha',a:N(a+b/100),w:[N(a+b/10),N(a+b/1000),N(a+b),N(a*100+b)],s:'1 ha = 100 dam² nên '+b+' dam² = '+N(b/100)+' ha. Vậy '+a+' ha '+b+' dam² = '+a+' + '+N(b/100)+' = '+N(a+b/100)+' ha.'}},
+function(){var n=r(1,99)*100;return{q:'Đổi: '+N(n)+' m² = … ha',a:N(n/10000),w:[N(n/1000),N(n/100),N(n/100000),N(n*100)],s:'1 ha = 10 000 m² nên '+N(n)+' m² = '+N(n)+' : 10 000 = '+N(n/10000)+' ha.'}},
+function(){var n=r(3,99);return{q:'Đổi: '+n+' ha = … km²',a:N(n/100),w:[N(n/10),N(n/1000),N(n*100),N(n)],s:'1 ha = 1 hm² = 1/100 km² nên '+n+' ha = '+n+' : 100 = '+N(n/100)+' km².'}},
+function(){var a=r(1,15),b=r(1,99);return{q:'Viết dưới dạng số thập phân: '+a+' km² '+b+' hm² = … km²',a:N(a+b/100),w:[N(a+b/10),N(a+b/1000),N(a+b),N(a*100+b)],s:b+' hm² = '+N(b/100)+' km². Vậy '+a+' km² '+b+' hm² = '+a+' + '+N(b/100)+' = '+N(a+b/100)+' km².'}},
+function(){var n=r(1,99)*100;return{q:'Đổi: '+N(n)+' cm² = … m²',a:N(n/10000),w:[N(n/1000),N(n/100),N(n/100000),N(n*100)],s:'1 m² = 10 000 cm² nên '+N(n)+' cm² = '+N(n)+' : 10 000 = '+N(n/10000)+' m².'}},
+function(){var n=r(2,198)*50;return{q:'Mảnh đất có diện tích '+N(n)+' m². Hãy viết diện tích mảnh đất dưới dạng số thập phân với đơn vị là héc-ta.',a:N(n/10000),w:[N(n/1000),N(n/100),N(n/100000)],s:'1 ha = 10 000 m² nên '+N(n)+' m² = '+N(n)+' : 10 000 = '+N(n/10000)+' ha.'}}
+]}
+];
+function build(i){var t=T[i];if(!t.p)return build0(i);var g=t.g,L=[];t.m.forEach(function(x){L.push(mcb(x[0],x[1],x[2],x[3],0))});t.p.forEach(function(e){L.push((e[1]=='m'?mq:tq)(g[e[2]],e[0]))});(t.x||[]).forEach(function(e){L.push((e[1]=='m'?mq:tq)(e[0],4))});return L}
+function mcb(q,a,w,s,sec){var o=[a];(w||[]).forEach(function(x){if(o.indexOf(x)<0&&o.length<4)o.push(x)});if(/^[\d\s,]+$/.test(a)){var bs=parseFloat(a.replace(/\s/g,'').replace(',','.')),stp=Math.abs(bs)>=1000?100:1,k2=[1,-1,2,-2,3,5,10];for(var j=0;j<k2.length&&o.length<4;j++){var c=N(bs+k2[j]*stp);if(bs+k2[j]*stp>0&&o.indexOf(c)<0)o.push(c)}}o.sort(function(){return Math.random()-.5});return{t:'mc',q:q,o:o,c:o.indexOf(a),s:s,sec:sec}}
+function mq(g,sec){var x=g();return mcb(x.q,x.a,x.w,x.s,sec)}
+function tq(g,sec){var x=g();return{t:'tl',q:x.q,a:x.a,s:x.s,sec:sec}}
+function build0(i){var t=T[i],g=t.g,L=[];
+ t.m.forEach(function(x){L.push(mcb(x[0],x[1],x[2],x[3],0))});
+ [0,1,0,1,0,1,0].forEach(function(k){L.push(mq(g[k],1))});[1,0,1,0].forEach(function(k){L.push(tq(g[k],1))});
+ [2,3,2,3].forEach(function(k){L.push(mq(g[k],2))});[3,2,3,2].forEach(function(k){L.push(tq(g[k],2))});
+ [4,5,4,5,4,5].forEach(function(k){L.push(tq(g[k],3))});(t.x||[]).forEach(function(e){L.push((e[1]=='m'?mq:tq)(e[0],4))});return L}
+var Q=[],S=T.map(function(){return[]}),cur=0,LT="ABCD";
+function $(i){return document.getElementById(i)}
+function val(s){s=String(s).replace(/\s/g,'').replace(/,/g,'.').replace(/[^\d.\/-]/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');if(s.indexOf('/')>-1){var p=s.split('/');return p[0]/p[1]}return parseFloat(s)}
+function cnt(i){return (Q[i]||(Q[i]=build(i))).length}
+function stat(i){var d=0,ok=0;S[i].forEach(function(v){if(v){d++;if(v.ok)ok++}});return{d:d,r:ok}}
+function upd(){var R=0;S.forEach(function(_,i){R+=stat(i).r});$("total").textContent=R;$("tmax").textContent="/ "+T.reduce(function(s,_,i){return s+cnt(i)},0)+" câu";
+ var x=stat(cur),n=cnt(cur);$("pb").style.width=(x.d/n*100)+"%";
+ $("meta").textContent="Đã làm "+x.d+"/"+n+" câu · Đúng "+x.r+(x.d==n?(x.r==n?" 🏆 Xuất sắc!":x.r>=n*0.7?" 🌟 Giỏi lắm!":" 💪 Cố gắng thêm nhé!"):"")}
+function render(){var t=T[cur],Qs=Q[cur]||(Q[cur]=build(cur)),h='<h2>'+t.ic+' '+t.n+'</h2>',last=-1;
+ document.documentElement.style.setProperty("--c",t.c);$("pb").style.background=t.c;
+ $("tabs").innerHTML=/github\.io/.test(location.hostname)?'<a class="tab" href="index.html" style="text-decoration:none">🏠 Trang chủ</a>':'';
+ $("chips").innerHTML=SEC.map(function(s,k){return k>3&&!t.x?'':'<button class="chip" onclick="document.getElementById(\'s'+k+'\').scrollIntoView({behavior:\'smooth\'})">'+s[0]+' '+((t.sn&&t.sn[k])||s[1])+'</button>'}).join("");
+ Qs.forEach(function(x,i){if(x.sec!=last){last=x.sec;h+='<h2 id="s'+x.sec+'"><span>'+SEC[x.sec][0]+'</span>'+((t.sn&&t.sn[x.sec])||SEC[x.sec][1])+'</h2>';if(x.sec==0)h+='<div class="box">'+t.th+'</div>'}
+  var a=S[cur][i],cl=a?(a.ok?' ok':' no'):'';
+  if(x.t=='mc'){h+='<div class="q'+cl+'"><div class="qh"><span class="qn">Câu '+(i+1)+'</span><div class="qt">'+x.q+'</div></div><div class="opts">'+x.o.map(function(o,j){var c='';if(a){if(j==x.c)c=' right';else if(j==a.pick)c=' wrong'}return'<button class="opt'+c+'"'+(a?' disabled':'')+' onclick="pick('+i+','+j+')"><b>'+LT[j]+'</b>'+o+'</button>'}).join("")+'</div>'+(a?(a.ok?'<div class="fb ok">✅ Chính xác! '+x.s+'</div>':'<div class="fb no hl"><b>❌ Chưa đúng. Đáp án đúng là '+LT[x.c]+'.</b><br>💡 <b>Giải thích:</b> <mark>'+x.s+'</mark></div>'):'')+'</div>'}
+  else{h+='<div class="q'+cl+'"><div class="qh"><span class="qn">Câu '+(i+1)+'</span><div class="qt">'+x.q+'</div></div><div class="row"><input id="in'+i+'" placeholder="Nhập đáp án của em…" value="'+(a?a.v:'')+'"'+(a&&a.ok?' disabled':'')+' onkeydown="if(event.key===\'Enter\')chk('+i+')"><button class="btn" onclick="chk('+i+')">Kiểm tra</button></div>'+(a?'<div class="fb '+(a.ok?'ok':'no')+'">'+(a.ok?'✅ Đúng rồi! '+x.s:a.tries>=2?'❌ Chưa đúng. 💡 Lời giải: '+x.s:'❌ Chưa đúng, em thử lại nhé.'):'')+'</div></div>'}});
+ $("view").innerHTML=h;upd()}
+function go(i){cur=i;render();window.scrollTo(0,0)}
+var AC,SND=true;
+function ding(){if(!SND)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t0=AC.currentTime;[[660,0],[880,.13],[1320,.26]].forEach(function(n){var o=AC.createOscillator(),g=AC.createGain(),s=t0+n[1];o.type='sine';o.frequency.value=n[0];g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.25,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+.4);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+.45)})}catch(e){}}
+function pick(i,j){if(S[cur][i])return;var ok=j==Q[cur][i].c;S[cur][i]={pick:j,ok:ok};if(ok)ding();render();if(!ok){var h=document.querySelector('.fb.hl');if(h)h.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+function chk(i){var v=$("in"+i).value;if(!v.trim())return;var x=Q[cur][i],p=S[cur][i],n=val(v),ok=!isNaN(n)&&Math.abs(n-val(x.a))<1e-6;S[cur][i]={v:v.replace(/"/g,"&quot;"),ok:ok,tries:(p?p.tries:0)+1};render()}
+$("reset").onclick=function(){Q[cur]=null;S[cur]=[];render();window.scrollTo(0,0)};
+$("snd").onclick=function(){SND=!SND;this.textContent=SND?'🔊 Âm thanh: Bật':'🔇 Âm thanh: Tắt';if(SND)ding()};
+render();
+</script>
+</body>
+</html>
